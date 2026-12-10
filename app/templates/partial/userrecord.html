@@ -1,0 +1,8 @@
+{% for user in users %}
+<tr>
+    <td data-sort="{{ user.no }}">{{ user.no }}</td>
+    <td data-sort="{{ user.uid }}">{{ user.uid }}</td>
+    <td data-sort="{{ user.name }}">{{ user.name }}</td>
+    <td data-sort="{{ user.name }}">{{ user.tag }}</td>
+</tr>
+{% endfor %}

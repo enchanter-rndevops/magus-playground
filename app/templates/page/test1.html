@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>管理画面</h1>
+<p>リージョン: {{ os.getenv("AWS_REGION") }}</p>
+<p>NOW: {{result[0].now}}</p>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Admin
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.7"></script>
+
+    {% block css %}
+    {% endblock %}
+
+    {% block head %}
+    {% endblock %}
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/">
+            Admin
+        </a>
+
+        <div class="navbar-nav">
+
+            <a class="nav-link"
+               href="/page/user">
+                User
+            </a>
+
+            <a class="nav-link"
+               href="/page/parameter">
+                Parameter
+            </a>
+
+            <a class="nav-link"
+               href="/page/dynamodb">
+                DynamoDB
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container mt-3">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+
+    {% block script %}
+    {% endblock %}
+
+</html>

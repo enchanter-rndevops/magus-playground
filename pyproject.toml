@@ -1,0 +1,17 @@
+[project]
+name = "my-admin"
+version = "0.1.0"
+description = "Internal admin tool"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "jinja2",
+    "python-multipart",
+    "pymysql>=1.2.4",
+    "boto3>=1.44.15",
+    "pydantic-settings>=2.16.3",
+    "weasyprint>=70.0",
+]

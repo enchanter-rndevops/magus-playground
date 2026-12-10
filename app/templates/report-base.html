@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @font-face {
+            font-family: "IPAexGothic";
+            src: url("static/fonts/ipaexg.ttf");
+        }
+        @page {
+            size: A4;
+            margin: 15mm;
+            @bottom-right {
+                content: counter(page) " / " counter(pages);
+            }
+        }
+
+        body {
+            font-family: "IPAexGothic";
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #000;
+        }
+    </style>
+    {% block css %}
+    {% endblock %}
+</head>
+
+<body>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

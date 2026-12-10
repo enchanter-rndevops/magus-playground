@@ -1,0 +1,200 @@
+{% extends "layout.html" %}
+
+{% block css %}
+<style>
+    table {
+        border : 1px solid;
+    }
+
+    th {
+        border : 1px solid;
+    }
+
+    tr {
+        border : 1px solid;
+    }
+
+    td {
+        border : 1px solid;
+    }
+
+</style>
+{% endblock %}
+
+{% block script %}
+<script>
+let allRows = [];
+
+const b = document.getElementsByTagName("body")[0];
+b.addEventListener(
+    "htmx:beforeSwap",
+    event => {
+        const path =
+            event.detail.requestConfig.path;
+
+        if (!path.startsWith("/users/search")) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const html =
+            event.detail.xhr.responseText;
+
+        const template =
+            document.createElement("template");
+
+        template.innerHTML = html;
+
+        allRows =
+            Array.from(
+                template.content.children
+            );
+
+        renderPage(1);
+    }
+);
+
+const PAGE_SIZE = 20;
+let currentPage = 1;
+
+function totalPages() {
+    return Math.max(
+        1,
+        Math.ceil(allRows.length / PAGE_SIZE)
+    );
+}
+function renderPage(page) {
+
+    currentPage = Math.min(
+        Math.max(page, 1),
+        totalPages()
+    );
+
+    const tbody =
+        document.getElementById(
+            "user-table"
+        );
+
+    const fragment =
+        document.createDocumentFragment();
+
+    const start =
+        (page - 1) * PAGE_SIZE;
+
+    const rows =
+        allRows.slice(
+            start,
+            start + PAGE_SIZE
+        );
+
+    for (const row of rows) {
+        fragment.appendChild(
+            row.cloneNode(true)
+        );
+
+    }
+
+    tbody.replaceChildren(fragment);
+}
+
+function nextPage() {
+    renderPage(currentPage + 1);
+}
+
+function prevPage() {
+    renderPage(currentPage - 1);
+}
+
+function firstPage() {
+    renderPage(1);
+}
+
+function lastPage() {
+    renderPage(totalPages());
+}
+
+let currentSortColumn = null;
+let currentSortAsc = true;
+
+function sortByColumn(columnIndex) {
+
+    if (currentSortColumn === columnIndex) {
+        currentSortAsc = !currentSortAsc;
+    } else {
+        currentSortColumn = columnIndex;
+        currentSortAsc = true;
+    }
+
+    allRows.sort((a, b) => {
+
+        const av = getSortValue(a, columnIndex);
+        const bv = getSortValue(b, columnIndex);
+
+        const na = Number(av);
+        const nb = Number(bv);
+
+        let result;
+
+        if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+            result = na - nb;
+        } else {
+            result = av.localeCompare(bv, 'ja');
+        }
+
+        return currentSortAsc
+            ? result
+            : -result;
+    });
+
+    renderPage(1);
+}
+
+function getSortValue(row, columnIndex) {
+
+    const cell = row.cells[columnIndex];
+
+    return (
+        cell.dataset.sort
+        ?? cell.textContent
+    ).trim();
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<h1>{{title}}</h1>
+<div>
+<form
+    hx-get="/users/search"
+    hx-swap="none">
+    <input type="text" name="name">
+    <button type="submit">
+        検索
+    </button>
+</form></div>
+<div>
+<table class="detail-table">
+    <thead>
+        <tr>
+            <th onclick="sortByColumn(0)">No</th>
+            <th onclick="sortByColumn(1)">UID</th>
+            <th onclick="sortByColumn(2)">名前</th>
+            <th onclick="sortByColumn(3)">タグ</th>
+        </tr>
+    </thead>
+    <tbody id="user-table">
+        <!-- partial/userrecord.html -->
+    </tbody>
+    <tfoot>
+        <nav class="pager">
+            <button onclick="firstPage()">先頭</button>
+            <button onclick="prevPage()">前へ</button>
+            <span id="page-info"></span>
+            <button onclick="nextPage()">次へ</button>
+            <button onclick="lastPage()">末尾</button>
+        </nav>
+    </tfoot>
+</table>
+</div>
+{% endblock %}

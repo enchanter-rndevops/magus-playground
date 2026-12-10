@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>管理画面</h1>
+<p>リージョン: {{ settings.aws_region }}</p>
+<ul>
+    <li>
+        <a href="/page/user">
+            ユーザー管理
+        </a>
+    </li>
+
+    <li>
+        <a href="/page/parameter">
+            Parameter Store
+        </a>
+    </li>
+
+    <li>
+        <a href="/page/dynamodb">
+            DynamoDB
+        </a>
+    </li>
+</ul>
+
+{% endblock %}
